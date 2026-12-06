@@ -31,6 +31,14 @@ in
       enableFishIntegration = true;
 
       settings = {
+        kubernetes.disabled = false;
+        status = {
+          disabled = false;
+          symbol = "✗";
+        };
+        direnv.disabled = false;
+        git_metrics.disabled = false;
+
         container = {
           symbol = "📦";
           style = "bold blue";
