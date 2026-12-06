@@ -1,5 +1,9 @@
 {
-  general.show_cheatsheet = false;
+  general = {
+    show_cheatsheet = false;
+    # X11 apps like Steam are upscaled and blurry on fractional scales otherwise.
+    xwayland_native_resolution = true;
+  };
 
   input = {
     keyboard = {
