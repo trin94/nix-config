@@ -39,6 +39,7 @@ in
     };
 
     hugo.enable = false;
+    jetbrains.colorScheme.enable = true;
     jq.enable = true;
     just.enable = true;
 

@@ -1,0 +1,455 @@
+# fruppi Dark: editor color scheme for JetBrains IDEs, rendered to `.icls` by default.nix.
+#
+# Values are palette names or raw hex. Attribute fields: fg, bg, font (plain, bold, italic,
+# bold-italic), effect (boxed, underline, wave, strikeout, bold-underline, dotted), effect-color,
+# stripe.
+#
+# Style vocabulary, the same in every language:
+#   function  = declarations only; calls stay plain text
+#   italic    = static members, globals, or provided from outside the type
+#               (Kotlin extensions, Rust trait methods); free functions stay upright
+#   underline = mutable or reassigned
+#   keyword   = provided by the language (builtins, primitives, self); macros a lighter blue
+#
+# Every syntax key a parent scheme or language plugin sets explicitly is set here too. Otherwise the
+# parent's value wins over Language Defaults and the language looks out of place.
+
+name = "fruppi Dark"
+parent = "Islands Dark"
+
+[palette]
+# Surfaces, from Islands Dark
+bg = "1a1b1e"
+surface = "232426"
+guide = "2a2b2e"
+raised = "323438"
+raised2 = "3a3c41"
+line = "4e5157"
+whitespace = "5f626a"
+
+# Text
+fg = "ced0d6"
+bright = "dfe1e5"
+punct = "9b9ea5"
+muted = "868a91"
+comment = "787c83"
+dim = "6f737a"
+disabled = "706d55"
+underline = "60636a"
+underline-param = "6b5b7f"
+
+# Accents, spread in OKLCH around the keyword and function anchors at similar chroma.
+keyword = "749ded"
+macro = "91b7fe"
+function = "debc7e"
+string = "90cc7c"
+number = "f093b8"
+type = "6cd4ba"
+field = "83ccf1"
+param = "bd96ea"
+metadata = "b4a969"
+
+# Tints
+tint-type = "182928"
+tint-unsafe = "2d1f20"
+hint = "1f2937"
+hint-active = "83acfc"
+subtle = "9da0a8"
+search = "283a3e"
+search-write = "423659"
+
+# Signals
+error = "fa5762"
+error-stripe = "c34952"
+warning = "f2c55c"
+warning-stripe = "c7a450"
+link = "548af7"
+added = "549159"
+modified = "375fad"
+deleted = "868a91"
+
+[colors]
+ADDED_LINES_COLOR = "added"
+ANNOTATIONS_COLOR = "8d9199"
+ANNOTATIONS_LAST_COMMIT_COLOR = "fg"
+CARET_COLOR = "fg"
+CARET_ROW_COLOR = "surface"
+CONSOLE_BACKGROUND_KEY = "bg"
+DELETED_LINES_COLOR = "deleted"
+DIFF_SEPARATORS_BACKGROUND = "surface"
+DOCUMENTATION_COLOR = "surface"
+DOC_COMMENT_GUIDE = "line"
+DOC_COMMENT_LINK = "link"
+ERROR_HINT = "402929"
+FOLDED_TEXT_BORDER_COLOR = "surface"
+IGNORED_ADDED_LINES_BORDER_COLOR = "added"
+IGNORED_DELETED_LINES_BORDER_COLOR = "deleted"
+IGNORED_MODIFIED_LINES_BORDER_COLOR = "modified"
+INDENT_GUIDE = "guide"
+INFORMATION_HINT = "surface"
+INLINE_REFACTORING_SETTINGS_DEFAULT = "raised"
+INLINE_REFACTORING_SETTINGS_FOCUSED = "raised"
+INLINE_REFACTORING_SETTINGS_HOVERED = "raised"
+LINE_NUMBERS_COLOR = "line"
+LINE_NUMBER_ON_CARET_ROW_COLOR = "b4b8bf"
+LOOKUP_COLOR = "surface"
+METHOD_SEPARATORS_COLOR = "raised2"
+MODIFIED_LINES_COLOR = "modified"
+NOTIFICATION_BACKGROUND = "hint"
+PROMOTION_PANE = "hint"
+QUESTION_HINT = "hint"
+RECENT_LOCATIONS_SELECTION = "surface"
+RIGHT_MARGIN_COLOR = "raised"
+SELECTED_INDENT_GUIDE = "whitespace"
+"ScrollBar.Mac.hoverThumbColor" = "ffffff4d"
+"ScrollBar.Mac.thumbColor" = "ffffff26"
+VCS_ANNOTATIONS_COLOR_1 = "2a4a8a"
+VCS_ANNOTATIONS_COLOR_2 = "283b61"
+VCS_ANNOTATIONS_COLOR_3 = "24324a"
+VCS_ANNOTATIONS_COLOR_4 = "1f283a"
+VCS_ANNOTATIONS_COLOR_5 = "1d2028"
+VISUAL_INDENT_GUIDE = "surface"
+WHITESPACES = "whitespace"
+WHITESPACES_MODIFIED_LINES_COLOR = "4a3b35"
+
+[attributes]
+# Editor
+BAD_CHARACTER = { fg = "error", effect = "wave" }
+BOOKMARKS_ATTRIBUTES = { stripe = "f7e9c6" }
+BREADCRUMBS_CURRENT = { fg = "bright", bg = "surface" }
+BREADCRUMBS_DEFAULT = { fg = "subtle" }
+BREADCRUMBS_HOVERED = { fg = "bright", bg = "surface" }
+BREADCRUMBS_INACTIVE = { fg = "dim" }
+CODE_LENS_BORDER_COLOR = { effect-color = "muted" }
+CTRL_CLICKABLE = { fg = "link", effect-color = "link", effect = "underline" }
+DEPRECATED_ATTRIBUTES = { effect-color = "fg", effect = "strikeout" }
+ERRORS_ATTRIBUTES = { effect-color = "error", effect = "bold-underline", stripe = "error-stripe" }
+FOLDED_TEXT_ATTRIBUTES = { fg = "muted", bg = "raised" }
+FOLLOWED_HYPERLINK_ATTRIBUTES = { fg = "param", effect-color = "param", effect = "underline" }
+HYPERLINK_ATTRIBUTES = { fg = "link", effect-color = "link", effect = "underline" }
+IDENTIFIER_UNDER_CARET_ATTRIBUTES = { bg = "raised", stripe = "dim" }
+INACTIVE_HYPERLINK_ATTRIBUTES = { fg = "dim", effect-color = "dim", effect = "underline" }
+INFO_ATTRIBUTES = { effect-color = "716039", effect = "wave" }
+INJECTED_LANGUAGE_FRAGMENT = { bg = "surface" }
+INLAY_DEFAULT = { fg = "muted", bg = "raised" }
+INLINE_PARAMETER_HINT = { fg = "muted", bg = "raised" }
+INLINE_PARAMETER_HINT_CURRENT = { fg = "hint-active", bg = "2f4c85" }
+INLINE_PARAMETER_HINT_HIGHLIGHTED = { fg = "fg", bg = "raised2" }
+LINE_FULL_COVERAGE = { fg = "324a32", font = "bold" }
+LINE_NONE_COVERAGE = { fg = "543232", font = "bold" }
+LINE_PARTIAL_COVERAGE = { fg = "54452e", font = "bold" }
+LIVE_TEMPLATE_ATTRIBUTES = { effect-color = "467ff2" }
+LIVE_TEMPLATE_INACTIVE_SEGMENT = { effect-color = "subtle" }
+MARKED_FOR_REMOVAL_ATTRIBUTES = { effect-color = "error", effect = "strikeout" }
+MATCHED_BRACE_ATTRIBUTES = { bg = "raised2", font = "bold" }
+MATCHED_TAG_NAME = { bg = "raised2" }
+NOT_USED_ELEMENT_ATTRIBUTES = { fg = "dim" }
+RUNTIME_ERROR = { effect-color = "warning", effect = "dotted" }
+SEARCH_RESULT_ATTRIBUTES = { bg = "search", stripe = "field" }
+TEMPLATE_VARIABLE_ATTRIBUTES = { fg = "param" }
+TEXT = { fg = "fg", bg = "bg" }
+TEXT_SEARCH_RESULT_ATTRIBUTES = { bg = "search", effect-color = "field", stripe = "field" }
+TEXT_STYLE_ERROR = { effect-color = "cf514e", effect = "dotted" }
+TEXT_STYLE_WARNING = { effect-color = "ba9752", effect = "dotted" }
+TODO_DEFAULT_ATTRIBUTES = { fg = "string", font = "italic", stripe = "669b6a" }
+TYPO = { effect-color = "string", effect = "wave" }
+UNMATCHED_BRACE_ATTRIBUTES = { fg = "error" }
+"Unresolved reference access" = { fg = "dim", effect-color = "dim", effect = "dotted" }
+WARNING_ATTRIBUTES = { effect-color = "warning", effect = "bold-underline", stripe = "warning-stripe" }
+WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES = { bg = "raised", stripe = "dim" }
+WRITE_SEARCH_RESULT_ATTRIBUTES = { bg = "search-write", stripe = "bb8ef5" }
+WRONG_REFERENCES_ATTRIBUTES = { fg = "error" }
+
+# Language Defaults
+DEFAULT_ATTRIBUTE = { fg = "param" }
+DEFAULT_BLOCK_COMMENT = { fg = "comment" }
+DEFAULT_BRACES = { fg = "punct" }
+DEFAULT_BRACKETS = { fg = "punct" }
+DEFAULT_CLASS_NAME = { fg = "type" }
+DEFAULT_CLASS_REFERENCE = { fg = "type" }
+DEFAULT_COMMA = { fg = "punct" }
+DEFAULT_CONSTANT = { fg = "field", font = "italic" }
+DEFAULT_DOC_COMMENT = { fg = "comment", font = "italic" }
+DEFAULT_DOC_COMMENT_TAG = { fg = "comment", font = "bold-italic" }
+DEFAULT_DOC_COMMENT_TAG_VALUE = { fg = "param", font = "italic" }
+DEFAULT_DOC_MARKUP = { fg = "comment" }
+DEFAULT_DOT = { fg = "punct" }
+DEFAULT_ENTITY = { fg = "number" }
+DEFAULT_FUNCTION_CALL = { fg = "fg" }
+DEFAULT_FUNCTION_DECLARATION = { fg = "function" }
+DEFAULT_GLOBAL_VARIABLE = { fg = "fg", font = "italic" }
+DEFAULT_HIGHLIGHTED_REFERENCE = { effect-color = "fg", effect = "underline" }
+DEFAULT_IDENTIFIER = { fg = "fg" }
+DEFAULT_INSTANCE_FIELD = { fg = "field" }
+DEFAULT_INSTANCE_METHOD = { fg = "fg" }
+DEFAULT_INTERFACE_NAME = { fg = "type" }
+DEFAULT_INVALID_STRING_ESCAPE = { fg = "number", effect-color = "error", effect = "bold-underline" }
+DEFAULT_KEYWORD = { fg = "keyword" }
+DEFAULT_LABEL = { fg = "metadata" }
+DEFAULT_LINE_COMMENT = { fg = "comment" }
+DEFAULT_LOCAL_VARIABLE = { fg = "fg" }
+DEFAULT_METADATA = { fg = "metadata" }
+DEFAULT_NUMBER = { fg = "number" }
+DEFAULT_OPERATION_SIGN = { fg = "punct" }
+DEFAULT_PARAMETER = { fg = "param" }
+DEFAULT_PARENTHS = { fg = "punct" }
+DEFAULT_PREDEFINED_SYMBOL = { fg = "keyword" }
+DEFAULT_REASSIGNED_LOCAL_VARIABLE = { fg = "fg", effect-color = "underline", effect = "underline" }
+DEFAULT_REASSIGNED_PARAMETER = { fg = "param", effect-color = "underline-param", effect = "underline" }
+DEFAULT_SEMICOLON = { fg = "punct" }
+DEFAULT_STATIC_FIELD = { fg = "field", font = "italic" }
+DEFAULT_STATIC_METHOD = { font = "italic" }
+DEFAULT_STRING = { fg = "string" }
+DEFAULT_TAG = { fg = "keyword" }
+DEFAULT_TEMPLATE_LANGUAGE_COLOR = { bg = "surface" }
+DEFAULT_VALID_STRING_ESCAPE = { fg = "number" }
+
+# Custom file types
+CUSTOM_KEYWORD1_ATTRIBUTES = { fg = "keyword" }
+CUSTOM_KEYWORD2_ATTRIBUTES = { fg = "function" }
+CUSTOM_KEYWORD3_ATTRIBUTES = { fg = "type" }
+CUSTOM_KEYWORD4_ATTRIBUTES = { fg = "number" }
+
+# Java and shared JVM keys
+ABSTRACT_CLASS_NAME_ATTRIBUTES = { fg = "type" }
+ANNOTATION_ATTRIBUTE_NAME_ATTRIBUTES = { fg = "param" }
+ANNOTATION_NAME_ATTRIBUTES = { fg = "metadata" }
+CONSTRUCTOR_CALL_ATTRIBUTES = { fg = "type" }
+CONSTRUCTOR_DECLARATION_ATTRIBUTES = { fg = "type" }
+ENUM_NAME_ATTRIBUTES = { fg = "type" }
+IMPLICIT_ANONYMOUS_CLASS_PARAMETER_ATTRIBUTES = { fg = "param" }
+INSTANCE_FINAL_FIELD_ATTRIBUTES = { fg = "field" }
+RECORD_NAME_ATTRIBUTES = { fg = "type" }
+STATIC_FINAL_FIELD_ATTRIBUTES = { fg = "field", font = "italic" }
+STATIC_METHOD_ATTRIBUTES = { font = "italic" }
+"Static method access" = { font = "italic" }
+"Static property reference ID" = { fg = "field", font = "italic" }
+TYPE_PARAMETER_NAME_ATTRIBUTES = { fg = "type" }
+
+# Kotlin
+KOTLIN_BACKING_FIELD_VARIABLE = { fg = "field" }
+KOTLIN_CLOSURE_DEFAULT_PARAMETER = { fg = "param" }
+KOTLIN_CONSTRUCTOR = { fg = "type" }
+KOTLIN_CONTEXT_ARGUMENT = { fg = "param" }
+KOTLIN_DYNAMIC_FUNCTION_CALL = { fg = "fg" }
+KOTLIN_DYNAMIC_PROPERTY_CALL = { fg = "field" }
+KOTLIN_ENUM_ENTRY = { fg = "field", font = "italic" }
+KOTLIN_EXTENSION_FUNCTION_CALL = { font = "italic" }
+KOTLIN_EXTENSION_PROPERTY = { fg = "field", font = "italic" }
+KOTLIN_FUNCTION_LITERAL_BRACES_AND_ARROW = { fg = "punct", font = "bold" }
+KOTLIN_LABEL = { fg = "metadata" }
+KOTLIN_COROUTINE_DEBUGGER_VALUE = { fg = "error" }
+KOTLIN_DEBUG_INFO = { effect-color = "fg", effect = "boxed", stripe = "fg" }
+KOTLIN_MUTABLE_VARIABLE = { effect-color = "underline", effect = "underline" }
+KOTLIN_NAMED_ARGUMENT = { fg = "param" }
+KOTLIN_PACKAGE_FUNCTION_CALL = { fg = "fg" }
+KOTLIN_PACKAGE_PROPERTY = { fg = "field", font = "italic" }
+KOTLIN_RESOLVED_TO_ERROR = { effect-color = "error", effect = "boxed", stripe = "error-stripe" }
+KOTLIN_SMART_CAST_RECEIVER = { bg = "tint-type" }
+KOTLIN_SMART_CAST_VALUE = { bg = "tint-type" }
+KOTLIN_SMART_CONSTANT = { bg = "tint-type" }
+KOTLIN_SYNTHETIC_EXTENSION_PROPERTY = { fg = "field", font = "italic" }
+KOTLIN_TYPE_PARAMETER = { fg = "type" }
+
+# Rust
+"org.rust.ASSOC_FUNCTION" = { fg = "function" }
+"org.rust.ASSOC_FUNCTION_CALL" = { font = "italic" }
+"org.rust.ASSOC_TRAIT_FUNCTION" = { fg = "function", font = "italic" }
+"org.rust.ASSOC_TRAIT_FUNCTION_CALL" = { font = "italic" }
+"org.rust.ATTRIBUTE" = { fg = "metadata" }
+"org.rust.CFG_DISABLED_CODE" = { fg = "disabled" }
+"org.rust.CONSTANT" = { fg = "field", font = "italic" }
+"org.rust.CONST_PARAMETER" = { fg = "field", font = "italic" }
+"org.rust.CRATE" = { fg = "fg" }
+"org.rust.DIMMED_TEXT" = { fg = "dim" }
+"org.rust.DOC_CODE" = { fg = "punct" }
+"org.rust.DOC_EMPHASIS" = { fg = "comment", font = "italic" }
+"org.rust.DOC_HEADING" = { fg = "comment", font = "bold-italic" }
+"org.rust.DOC_LINK" = { fg = "link", font = "italic" }
+"org.rust.DOC_STRONG" = { fg = "comment", font = "bold-italic" }
+"org.rust.ENUM" = { fg = "type" }
+"org.rust.ENUM_VARIANT" = { fg = "type" }
+"org.rust.FIELD" = { fg = "field" }
+"org.rust.FORMAT_PARAMETER" = { fg = "number" }
+"org.rust.FORMAT_SPECIFIER" = { fg = "number" }
+"org.rust.FUNCTION" = { fg = "function" }
+"org.rust.FUNCTION_CALL" = { fg = "fg" }
+"org.rust.GENERATED_ITEM" = { effect-color = "underline", effect = "dotted" }
+"org.rust.INLINE_ERROR_DESCRIPTION" = { fg = "error", font = "italic" }
+"org.rust.INLINE_EXPLANATION" = { fg = "hint-active", font = "italic" }
+"org.rust.INLINE_WARNING_DESCRIPTION" = { fg = "warning-stripe", font = "italic" }
+"org.rust.KEYWORD_UNSAFE" = { fg = "error" }
+"org.rust.LIFETIME" = { fg = "type" }
+"org.rust.MACRO" = { fg = "macro" }
+"org.rust.MACRO_EXCL" = { fg = "macro" }
+"org.rust.MACRO_META_VAR_IDENTIFIER" = { fg = "param" }
+"org.rust.MACRO_RULES" = { fg = "keyword" }
+"org.rust.METHOD" = { fg = "function" }
+"org.rust.METHOD_CALL" = { fg = "fg" }
+"org.rust.MODULE" = { fg = "fg" }
+"org.rust.MUT_BINDING" = { fg = "fg", effect-color = "underline", effect = "underline" }
+"org.rust.MUT_PARAMETER" = { fg = "param", effect-color = "underline-param", effect = "underline" }
+"org.rust.MUT_SELF_PARAMETER" = { fg = "keyword", effect-color = "underline", effect = "underline" }
+"org.rust.MUT_STATIC" = { fg = "field", font = "italic", effect-color = "underline", effect = "underline" }
+"org.rust.PARAMETER" = { fg = "param" }
+"org.rust.PRIMITIVE_TYPE" = { fg = "keyword" }
+"org.rust.Q_OPERATOR" = { fg = "keyword" }
+"org.rust.SECONDARY_SPOT" = { fg = "link", font = "italic" }
+"org.rust.SELF_EXPRESSION" = { fg = "keyword" }
+"org.rust.SELF_PARAMETER" = { fg = "keyword" }
+"org.rust.STATIC" = { fg = "field", font = "italic" }
+"org.rust.STRUCT" = { fg = "type" }
+"org.rust.TRAIT" = { fg = "type" }
+"org.rust.TRAIT_METHOD" = { fg = "function", font = "italic" }
+"org.rust.TRAIT_METHOD_CALL" = { font = "italic" }
+"org.rust.TYPE_ALIAS" = { fg = "type" }
+"org.rust.TYPE_PARAMETER" = { fg = "type" }
+"org.rust.UNION" = { fg = "type" }
+"org.rust.UNSAFE_CODE" = { bg = "tint-unsafe" }
+"org.rust.VARIABLE" = { fg = "fg" }
+
+# Go
+GO_BUILTIN_CONSTANT = { fg = "keyword" }
+GO_BUILTIN_FUNCTION_CALL = { fg = "keyword" }
+GO_BUILTIN_TYPE_REFERENCE = { fg = "keyword" }
+GO_BUILTIN_VARIABLE = { fg = "keyword" }
+GO_COMMENT_REFERENCE = { fg = "punct" }
+GO_EXPORTED_FUNCTION = { fg = "function" }
+GO_EXPORTED_FUNCTION_CALL = { fg = "fg" }
+GO_FUNCTION_PARAMETER = { fg = "param" }
+GO_LOCAL_FUNCTION = { fg = "function" }
+GO_LOCAL_FUNCTION_CALL = { fg = "fg" }
+GO_METHOD_RECEIVER = { fg = "param" }
+GO_PACKAGE = { fg = "fg" }
+GO_SHADOWING_VARIABLE = { fg = "fg", effect-color = "warning-stripe", effect = "dotted" }
+GO_STRUCT_EXPORTED_MEMBER = { fg = "field" }
+GO_STRUCT_LOCAL_MEMBER = { fg = "field" }
+GO_SYNTAX_UPDATE = { effect-color = "link", effect = "wave" }
+GO_TYPE_REFERENCE = { fg = "type" }
+
+# Python
+"PY.BUILTIN_NAME" = { fg = "keyword" }
+"PY.DECORATOR" = { fg = "metadata" }
+"PY.FSTRING_FRAGMENT_BRACES" = { fg = "number" }
+"PY.KEYWORD_ARGUMENT" = { fg = "param" }
+"PY.PREDEFINED_DEFINITION" = { fg = "function" }
+"PY.PREDEFINED_USAGE" = { fg = "fg" }
+"PY.SELF_PARAMETER" = { fg = "keyword" }
+"PY.STRING.B" = { fg = "string" }
+"PY.TYPE_PARAMETER" = { fg = "type" }
+
+# JavaScript and TypeScript
+"JS.GLOBAL_FUNCTION" = { fg = "fg" }
+"JS.GLOBAL_VARIABLE" = { fg = "fg", font = "italic" }
+"JS.INSTANCE_MEMBER_FUNCTION" = { fg = "fg" }
+"JS.JSX_CLIENT_COMPONENT" = { fg = "type" }
+"JS.LOCAL_FUNCTION" = { fg = "fg" }
+"JS.LOCAL_VARIABLE" = { fg = "fg" }
+"JS.PARAMETER" = { fg = "param" }
+"JS.REGEXP" = { fg = "number" }
+"JS.TEMPLATE_LITERAL_PLACEHOLDER_DELIMITERS" = { fg = "number" }
+"JavaScript:INJECTED_LANGUAGE_FRAGMENT" = { bg = "surface" }
+"TS.TYPE_GUARD" = { bg = "tint-type" }
+"TS.TYPE_PARAMETER" = { fg = "type" }
+
+# HTML, XML, JSX and CSS
+"CSS.COLOR" = { fg = "number" }
+"CSS.IMPORTANT" = { fg = "keyword", font = "bold" }
+"CSS.URL" = { fg = "link" }
+HTML_ATTRIBUTE_NAME = { fg = "param" }
+HTML_ATTRIBUTE_VALUE = { fg = "string" }
+HTML_CUSTOM_TAG_NAME = { fg = "type" }
+HTML_ENTITY_REFERENCE = { fg = "number" }
+HTML_TAG = { fg = "punct" }
+HTML_TAG_NAME = { fg = "keyword" }
+XML_ATTRIBUTE_NAME = { fg = "param" }
+XML_CUSTOM_TAG_NAME = { fg = "type" }
+XML_ENTITY_REFERENCE = { fg = "number" }
+XML_PROLOGUE = { fg = "comment" }
+XML_TAG = { fg = "punct" }
+XML_TAG_DATA = { fg = "fg" }
+XML_TAG_NAME = { fg = "keyword" }
+
+# Regular expressions
+"REGEXP.CHAR_CLASS" = { fg = "metadata" }
+"REGEXP.REDUNDANT_ESCAPE" = { fg = "dim" }
+
+# Markdown
+MARKDOWN_ALERT_TITLE_CAUTION = { fg = "error", font = "bold" }
+MARKDOWN_ALERT_TITLE_IMPORTANT = { fg = "param", font = "bold" }
+MARKDOWN_ALERT_TITLE_NOTE = { fg = "link", font = "bold" }
+MARKDOWN_ALERT_TITLE_TIP = { fg = "string", font = "bold" }
+MARKDOWN_ALERT_TITLE_WARNING = { fg = "warning", font = "bold" }
+MARKDOWN_AUTO_LINK = { fg = "link", effect-color = "link", effect = "underline" }
+MARKDOWN_BLOCK_QUOTE = { fg = "punct", font = "italic" }
+MARKDOWN_BLOCK_QUOTE_MARKER = { fg = "comment" }
+MARKDOWN_BOLD = { font = "bold" }
+MARKDOWN_BOLD_MARKER = { fg = "comment" }
+MARKDOWN_CODE_BLOCK = { fg = "fg", bg = "surface" }
+MARKDOWN_CODE_FENCE = { fg = "fg", bg = "surface" }
+MARKDOWN_CODE_FENCE_LANGUAGE = { fg = "metadata" }
+MARKDOWN_CODE_FENCE_MARKER = { fg = "comment" }
+MARKDOWN_CODE_SPAN = { fg = "fg", bg = "surface" }
+MARKDOWN_CODE_SPAN_MARKER = { fg = "comment" }
+MARKDOWN_EXPLICIT_LINK = { fg = "link" }
+MARKDOWN_FRONT_MATTER_HEADER_DELIMITER = { fg = "comment" }
+MARKDOWN_HEADER = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_BOLD = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_LEVEL_1 = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_LEVEL_2 = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_LEVEL_3 = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_LEVEL_4 = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_LEVEL_5 = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_LEVEL_6 = { fg = "keyword", font = "bold" }
+MARKDOWN_HEADER_MARKER = { fg = "keyword" }
+MARKDOWN_HRULE = { fg = "comment" }
+MARKDOWN_IMAGE = { fg = "link" }
+MARKDOWN_ITALIC = { font = "italic" }
+MARKDOWN_ITALIC_MARKER = { fg = "comment" }
+MARKDOWN_LINK_DESTINATION = { fg = "comment" }
+MARKDOWN_LINK_LABEL = { fg = "link" }
+MARKDOWN_LINK_TEXT = { fg = "link", effect-color = "link", effect = "underline" }
+MARKDOWN_LINK_TITLE = { fg = "string" }
+MARKDOWN_LIST_MARKER = { fg = "keyword" }
+MARKDOWN_REFERENCE_LINK = { fg = "link" }
+MARKDOWN_STRIKE_THROUGH = { effect-color = "comment", effect = "strikeout" }
+MARKDOWN_TABLE_SEPARATOR = { fg = "comment" }
+
+# YAML, TOML, JSON, properties
+"JSON.KEYWORD" = { fg = "keyword" }
+"JSON.PARAMETER" = { fg = "field" }
+"JSON.PROPERTY_KEY" = { fg = "field" }
+"PROPERTIES.INVALID_STRING_ESCAPE" = { fg = "number", effect-color = "error", effect = "bold-underline" }
+"PROPERTIES.KEY" = { fg = "field" }
+"PROPERTIES.KEY_VALUE_SEPARATOR" = { fg = "punct" }
+"PROPERTIES.VALID_STRING_ESCAPE" = { fg = "number" }
+YAML_ANCHOR = { fg = "number" }
+YAML_SCALAR_DSTRING = { fg = "string" }
+YAML_SCALAR_KEY = { fg = "field" }
+YAML_SCALAR_LIST = { fg = "fg" }
+YAML_SCALAR_STRING = { fg = "string" }
+YAML_SCALAR_VALUE = { fg = "fg" }
+YAML_SIGN = { fg = "punct" }
+YAML_TEXT = { fg = "fg" }
+"org.toml.BOOLEAN" = { fg = "keyword" }
+"org.toml.DATE" = { fg = "number" }
+"org.toml.KEY" = { fg = "field" }
+"org.toml.NUMBER" = { fg = "number" }
+"org.toml.STRING" = { fg = "string" }
+
+# Nix (NixIDEA)
+NIX_BUILTIN = { fg = "keyword" }
+NIX_IDENTIFIER = { fg = "field" }
+NIX_IMPORT = { fg = "keyword" }
+NIX_LITERAL = { fg = "keyword" }
+NIX_LOCAL_VARIABLE = { fg = "fg" }
+NIX_PARAMETER = { fg = "param" }
+NIX_PATH = { fg = "string" }
+NIX_STRING_ESCAPE = { fg = "number" }
+NIX_URI = { fg = "string" }
+
+# Shell
+"BASH.EXTERNAL_COMMAND" = { fg = "fg" }
+"BASH.HERE_DOC_END" = { fg = "string", font = "bold" }
+"BASH.HERE_DOC_START" = { fg = "string", font = "bold" }
+"BASH.SHEBANG" = { fg = "comment", font = "bold" }

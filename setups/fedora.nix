@@ -52,6 +52,7 @@ in
     herdr.enable = true;
     hugo.enable = true;
     imgdiff.enable = true;
+    jetbrains.colorScheme.enable = true;
     jq.enable = true;
     just.enable = true;
 
