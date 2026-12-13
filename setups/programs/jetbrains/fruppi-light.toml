@@ -1,0 +1,89 @@
+# fruppi Light: palette for the shared mapping in fruppi.toml.
+#
+# Derived from fruppi Dark in OKLCH: same hues, same order of emphasis, light-specific numbers.
+#   - Accents share one contrast on white (~6:1, keyword and macro a little lower) so no hue
+#     shouts.
+#   - Text is a cool near-black (12.5:1), not black; pure black on white glares.
+#   - Yellow cannot be light on white, so function turns amber-brown and metadata olive.
+#   - Field and type sit further apart in hue than in dark: dark text shows less hue difference.
+#   - Tints stay very pale (OKLCH L >= 0.92): on white, any visible chroma reads as a highlight.
+
+name = "fruppi Light"
+parent = "IntelliJ Light"
+
+[palette]
+# Surfaces; white to match the Islands Light editor island and tabs
+bg = "ffffff"
+surface = "f6f7f9"
+guide = "ebedef"
+raised = "e6e8eb"
+raised2 = "dadce0"
+line = "b4b7bf"
+whitespace = "a4a7af"
+
+# Text
+fg = "30343a"
+bright = "22242a"
+punct = "676a72"
+muted = "72757d"
+annotation = "757880"
+comment = "7c7f87"
+dim = "888b93"
+line-current = "676a72"
+disabled = "989377"
+underline = "a4a7af"
+underline-param = "b7a5cd"
+
+# Accents
+keyword = "2e61d0"
+macro = "3d6bcd"
+function = "8a5800"
+string = "0b7302"
+number = "b22c6f"
+type = "017057"
+field = "04699b"
+param = "8047b5"
+metadata = "716305"
+
+# Tints
+tint-type = "e8f8f3"
+tint-unsafe = "feefef"
+tint-error = "fee9e8"
+hint = "eef4fe"
+hint-active = "3064d2"
+hint-active-bg = "d7e5ff"
+subtle = "6c6f77"
+search = "c4edf7"
+search-write = "e9deff"
+search-write-stripe = "9d79d7"
+
+# Signals
+error = "da293c"
+error-stripe = "e1595b"
+warning = "b17707"
+warning-stripe = "e6ac3d"
+info = "b99964"
+grammar-error = "d55759"
+grammar-warning = "c29647"
+link = "2863e7"
+template = "477ae4"
+todo-stripe = "71b173"
+bookmark = "dbb970"
+
+# Gutter
+added = "67b36a"
+modified = "7398dc"
+deleted = "b4b7bf"
+whitespace-modified = "dbbdae"
+coverage-full = "bbe4bc"
+coverage-none = "fcbfbe"
+coverage-partial = "f0d8a6"
+scroll = "00000026"
+scroll-hover = "0000004d"
+
+# VCS annotations, newest first
+vcs1 = "c6d8f9"
+vcs2 = "d5e2f9"
+vcs3 = "e1eafb"
+vcs4 = "ebf0fb"
+vcs5 = "f4f7fc"

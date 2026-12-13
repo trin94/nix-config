@@ -7,100 +7,118 @@
 let
   cfg = config.myOS.programs.jetbrains;
 
-  scheme = lib.importTOML ./fruppi-dark.toml;
+  mapping = lib.importTOML ./fruppi.toml;
 
-  color =
-    value:
-    if scheme.palette ? ${value} then
-      scheme.palette.${value}
-    else if builtins.match "[0-9a-fA-F]{6}([0-9a-fA-F]{2})?" value != null then
-      value
-    else
-      throw "${scheme.name}: `${value}` is neither a palette name nor a hex color";
+  variants = map lib.importTOML [
+    ./fruppi-dark.toml
+    ./fruppi-light.toml
+  ];
+
+  isHex = value: builtins.match "[0-9a-fA-F]{6}([0-9a-fA-F]{2})?" value != null;
 
   enum =
-    field: values: value:
+    name: field: values: value:
     if values ? ${value} then
       toString values.${value}
     else
-      throw "${scheme.name}: `${value}` is not a ${field}, expected one of ${lib.concatStringsSep ", " (lib.attrNames values)}";
-
-  # TOML attribute fields and the .icls options they render to.
-  fields = {
-    fg = {
-      option = "FOREGROUND";
-      render = color;
-    };
-    bg = {
-      option = "BACKGROUND";
-      render = color;
-    };
-    font = {
-      option = "FONT_TYPE";
-      render = enum "font" {
-        plain = 0;
-        bold = 1;
-        italic = 2;
-        bold-italic = 3;
-      };
-    };
-    effect = {
-      option = "EFFECT_TYPE";
-      render = enum "effect" {
-        boxed = 0;
-        underline = 1;
-        wave = 2;
-        strikeout = 3;
-        bold-underline = 4;
-        dotted = 5;
-      };
-    };
-    effect-color = {
-      option = "EFFECT_COLOR";
-      render = color;
-    };
-    stripe = {
-      option = "ERROR_STRIPE_COLOR";
-      render = color;
-    };
-  };
+      throw "${name}: `${value}` is not a ${field}, expected one of ${lib.concatStringsSep ", " (lib.attrNames values)}";
 
   option = name: value: ''<option name="${name}" value="${value}" />'';
 
-  attributeOptions =
-    name:
-    lib.mapAttrsToList (
-      field: value:
-      if fields ? ${field} then
-        option fields.${field}.option (fields.${field}.render value)
-      else
-        throw "${scheme.name}: ${name} has unknown field `${field}`"
-    );
-
   indent = map (line: "  " + line);
 
-  attribute =
-    name: attrs:
-    [ ''<option name="${name}">'' ]
-    ++ indent ([ "<value>" ] ++ indent (attributeOptions name attrs) ++ [ "</value>" ])
-    ++ [ "</option>" ];
+  render =
+    variant:
+    let
+      scheme = mapping // variant;
+      inherit (scheme) name palette;
 
-  icls = pkgs.writeText "fruppi-dark.icls" (
-    lib.concatLines (
-      [ ''<scheme name="${scheme.name}" version="142" parent_scheme="${scheme.parent}">'' ]
-      ++ indent (
-        [ "<colors>" ]
-        ++ indent (lib.mapAttrsToList (n: v: option n (color v)) scheme.colors)
-        ++ [
-          "</colors>"
-          "<attributes>"
-        ]
-        ++ indent (lib.concatLists (lib.mapAttrsToList attribute scheme.attributes))
-        ++ [ "</attributes>" ]
-      )
-      ++ [ "</scheme>" ]
-    )
-  );
+      color =
+        role:
+        if !(palette ? ${role}) then
+          throw "${name}: `${role}` is not in the palette"
+        else if !(isHex palette.${role}) then
+          throw "${name}: palette `${role}` = `${palette.${role}}` is not a hex color"
+        else
+          palette.${role};
+
+      # TOML attribute fields and the .icls options they render to.
+      fields = {
+        fg = {
+          option = "FOREGROUND";
+          render = color;
+        };
+        bg = {
+          option = "BACKGROUND";
+          render = color;
+        };
+        font = {
+          option = "FONT_TYPE";
+          render = enum name "font" {
+            plain = 0;
+            bold = 1;
+            italic = 2;
+            bold-italic = 3;
+          };
+        };
+        effect = {
+          option = "EFFECT_TYPE";
+          render = enum name "effect" {
+            boxed = 0;
+            underline = 1;
+            wave = 2;
+            strikeout = 3;
+            bold-underline = 4;
+            dotted = 5;
+          };
+        };
+        effect-color = {
+          option = "EFFECT_COLOR";
+          render = color;
+        };
+        stripe = {
+          option = "ERROR_STRIPE_COLOR";
+          render = color;
+        };
+      };
+
+      attributeOptions =
+        key:
+        lib.mapAttrsToList (
+          field: value:
+          if fields ? ${field} then
+            option fields.${field}.option (fields.${field}.render value)
+          else
+            throw "${name}: ${key} has unknown field `${field}`"
+        );
+
+      attribute =
+        key: attrs:
+        [ ''<option name="${key}">'' ]
+        ++ indent ([ "<value>" ] ++ indent (attributeOptions key attrs) ++ [ "</value>" ])
+        ++ [ "</option>" ];
+    in
+    {
+      inherit name;
+      icls = pkgs.writeText "${lib.toLower (lib.replaceStrings [ " " ] [ "-" ] name)}.icls" (
+        lib.concatLines (
+          [ ''<scheme name="${name}" version="142" parent_scheme="${scheme.parent}">'' ]
+          ++ indent (
+            [ "<colors>" ]
+            ++ indent (lib.mapAttrsToList (n: v: option n (color v)) scheme.colors)
+            ++ [
+              "</colors>"
+              "<attributes>"
+            ]
+            ++ indent (lib.concatLists (lib.mapAttrsToList attribute scheme.attributes))
+            ++ [ "</attributes>" ]
+          )
+          ++ [ "</scheme>" ]
+        )
+      );
+    };
+
+  schemes = map render variants;
 
   configDir =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -112,7 +130,7 @@ in
 
   options.myOS.programs.jetbrains = with lib; {
 
-    colorScheme.enable = mkEnableOption "the fruppi Dark color scheme in every JetBrains IDE";
+    colorScheme.enable = mkEnableOption "the fruppi Dark and fruppi Light color schemes in every JetBrains IDE";
 
   };
 
@@ -124,7 +142,9 @@ in
         [ -d "$options" ] || continue
         colors="$(dirname "$options")/colors"
         run mkdir -p "$colors"
-        run ln -sfn ${icls} "$colors/${scheme.name}.icls"
+        ${lib.concatMapStringsSep "\n" (
+          scheme: ''run ln -sfn ${scheme.icls} "$colors/${scheme.name}.icls"''
+        ) schemes}
       done
     '';
 
