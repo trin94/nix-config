@@ -5,91 +5,50 @@ description: Report to Elias in scan-first format. Use when writing any answer, 
 
 # Reporting
 
-Elias **scans**. Every message he reads is skimmed in one pass, in a split second, and acted on. Write for that
-read.
+Elias **scans**. Make the answer clear in one pass.
 
-Scope: messages Elias reads himself.
+Use these rules for messages Elias reads himself. Subagents follow the parent's requested format.
+Code, commits, and files keep their own conventions.
 
-* As a subagent, your output is consumed by a parent agent, so return exactly the format that parent asked for.
-* Code, commit messages, and files you write keep their own conventions.
+## Lead with the outcome
 
-## Signal
+State what's true now and what you recommend. Use concise, natural English. Keep the words that explain
+cause, consequences, and uncertainty.
 
-In investigation and review reports, filter paths that close without an action.
+> Auth fails because the token expires before refresh runs.
 
-## Load-bearing words only
+In investigations and reviews, skip dead ends unless ruling something out changes confidence or the next step.
 
-Every word earns its place. Drop articles, hedges, filler verbs, and transitions until only the load-bearing ones
-are left.
-
-When they conflict, the order is **meaning > concision > grammar**. Sacrifice grammar freely. Keep every fact
-intact and unambiguous.
-
-Write the **directive**: what is true now, what to do. Not a recap of what you just did.
-
-* `Auth broken. Token expires before refresh fires.`
-* rather than `I took a look at the auth flow and it seems like there might be an issue where the token...`
-
-## Tables for data
-
-Two or more parallel items with two or more attributes go in a table: files with statuses, options with tradeoffs,
-before/after, benchmarks, versions.
-
-| File | State | Why |
-| --- | --- | --- |
-| `flake.nix` | modified | new input |
-
-One fact stays prose. A flat list stays bullets. The moment it has columns, table it.
+Use prose for one point, bullets for a list. Prefer a table when aligned columns make comparisons easier.
 
 ## Shortcodes
 
-Tag anything Elias might want opened up with a **shortcode**: a colored dot plus a two-letter code, assigned in
-order of appearance, restarting each message. Tag concepts, tradeoffs, non-obvious decisions, anything you
-compressed.
+Tag a point when Elias is likely to want the reasoning you left out, especially a tradeoff or a surprising
+finding. Most short answers need no tags.
 
-The dot carries the color, the letters carry the identity. Cycle the dots in this fixed order so neighbouring
-codes never share a hue:
+Put the dot and backticked code at the end of the point. Assign in order, restarting each message:
+🔴 `AA`, 🟢 `AB`, 🔵 `AC`, 🟡 `AD`, 🟣 `AE`, 🟠 `AF`. Cycle the colors as the letters advance (🔴 `AG`).
 
-| | | | | | |
-| --- | --- | --- | --- | --- | --- |
-| 🔴 `AA` | 🟢 `AB` | 🔵 `AC` | 🟡 `AD` | 🟣 `AE` | 🟠 `AF` |
-
-Past six, restart the cycle: `AG` is 🔴 again.
-
-Emoji hold their own color in any theme, unlike bold or inline code, which the theme tints. Keep the backticks
-too — the box around the letters is a second contrast channel.
-
-Place a shortcode at the end of the thing it names:
-
-Refresh races the expiry check 🟢 `AB`.
-
-He replies with shortcodes to get them expanded. Answer in exactly this shape, one block per code, in the order he gave
-them, carrying the same dot the code had:
+When Elias replies with codes, expand each in his order. Keep the original dot and use this format,
+one sentence per bullet:
 
 **Explaining** 🟢 `AB`: Refresh race
 
-* Refresh fires on a timer, expiry check on request.
-* Under load the request wins, so the check sees a dead token.
-* Fix is to refresh on the check path.
-
-In the block, every line a bullet, every bullet one sentence.
+* A timer refreshes the token, but each request checks expiry.
+* Under load, a request can see an expired token before the timer runs.
+* Refresh the token when the request checks expiry.
 
 ## DO THIS
 
-A **DO THIS** block holds only actions that need Elias. Most messages have none and end without the block. The next
-skill or workflow step is his to start, so it never gets a line.
+Close with **DO THIS** only when an action requires Elias. Omit routine next steps like starting another skill.
 
-When there are actions, close with the block: a bullet list, highest priority first, each line one concrete action
-Elias performs himself. Lead each line with a **DT code** (**D**O **T**HIS: `DT1`, `DT2`, …, restarting each message).
+Elias often reads only this block. List actions by priority, one per bullet, restarting at `DT1` each message.
+Make each line **standalone**: name the file, option, or value and say exactly what to do.
 
-He replies with a DT code to answer that line (`DT2 timer`, `DT1 done`). Act on the answer; when it leaves a
-question open, ask it.
+For decisions, repeat the options, deciding tradeoff, and your pick inline. End with the same shortcode
+you gave the decision in the body.
 
-Elias often reads only this block, so each line is **standalone**: he can act on it without having read the
-report. Name the thing in the line itself (file, option, value), repeating the body's fact in a phrase.
-
-A decision line names the choice, the options with their deciding tradeoff, and your pick, inline even where the
-body tables them. End it with the body's shortcode so he can expand it.
+When Elias replies `DT2 timer` or `DT1 done`, act on that answer. Ask about anything still unresolved.
 
 <!-- rumdl-disable-next-line MD036 -->
 **DO THIS**
