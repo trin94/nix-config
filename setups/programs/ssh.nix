@@ -29,7 +29,8 @@ in
       settings = {
 
         "home-lab" = lib.hm.dag.entryAfter [ "*" ] {
-          HostName = "home-lab";
+          HostName = "home-lab.fritz.box";
+          HostKeyAlias = "home-lab";
           User = "elias";
           Port = 22;
           # IgnoreUnknown = "UseKeychain";
